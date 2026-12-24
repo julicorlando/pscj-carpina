@@ -1,0 +1,3 @@
+<%- include('topo') %><h1>Configurações</h1><form method="post" enctype="multipart/form-data" class="formulario"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<% if (Object.keys(erros).length) { %><p class="erro geral" role="alert">Confira os campos marcados abaixo.</p><% } %>
+<% for (const [t, campos] of grupos) { %><h2><%= t %></h2><% for (const c of campos) { %><%- include('campo', { c, valores, erros, comunidades }) %><% } %><% } %><button class="botao">Salvar</button></form><%- include('fim') %>

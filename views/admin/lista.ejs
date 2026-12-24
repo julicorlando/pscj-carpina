@@ -1,0 +1,8 @@
+<%- include('topo') %><% const campo = Object.fromEntries(rec.campos.map((c) => [c.nome, c]));
+const nomes = Object.fromEntries(comunidades.map((c) => [c.id, c.nome]));
+const ver = (c, v) => c.tipo === 'checkbox' ? (v ? 'Sim' : 'Não') : v === null || v === '' ? (c.vazio || '') : c.tipo === 'comunidade' ? nomes[v] : c.tipo === 'select' ? c.opcoes.find((o) => String(o.valor) === String(v))?.rotulo : c.tipo === 'date' ? v.split('-').reverse().join('/') : c.tipo === 'time' ? cal.hora(v) : v; %>
+<div class="titulo-acao"><h1><%= rec.titulo %></h1><a class="botao" href="/admin/conteudo/<%= rec.chave %>/novo"><%= rec.novo %></a></div>
+<% if (rec.ajuda) { %><p class="ajuda"><%= rec.ajuda %></p><% } %>
+<% if (linhas.length) { %><div class="rola"><table><thead><tr><% for (const n of rec.lista) { %><th scope="col"><%= campo[n].rotulo %></th><% } %><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead><tbody>
+<% for (const l of linhas) { %><tr><% for (const n of rec.lista) { %><td><%= ver(campo[n], l[n]) %></td><% } %><td><a href="/admin/conteudo/<%= rec.chave %>/<%= l.id %>" aria-label="Editar <%= l.titulo || l.nome || ver(campo[rec.lista[0]], l[rec.lista[0]]) %>">Editar</a></td></tr><% } %></tbody></table></div>
+<% } else { %><p>Nada cadastrado ainda.</p><% } %><%- include('fim') %>

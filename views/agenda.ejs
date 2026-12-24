@@ -1,0 +1,3 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'Agenda', sub: 'Festas, novenas e encontros da paróquia.' }) %>
+<div class="largura bloco estreito"><% if (eventos.length) { %><%- include('partials/agenda-lista', { itens: eventos, nivel: 2 }) %><% } else { %><p>Nenhum evento marcado no momento. Veja os <a href="/missas">horários de missa</a>.</p><% } %></div>
+<%- include('partials/rodape') %>

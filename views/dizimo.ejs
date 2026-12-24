@@ -1,0 +1,6 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'Dízimo e ofertas' }) %>
+<div class="largura bloco estreito texto"><% if (cfg.dizimo_texto) { %><%- formatar(cfg.dizimo_texto) %><% } else { %><p>O dízimo mantém a igreja aberta, sustenta as pastorais e ajuda quem mais precisa. Cada um contribui com o que pode.</p><% } %>
+<% if (cfg.pix_chave) { %><div class="pix"><h2>Contribuir por Pix</h2><p>Chave</p><p class="chave"><output id="chave"><%= cfg.pix_chave %></output><button class="botao" type="button" data-copia="chave">Copiar chave</button></p>
+<% if (cfg.pix_titular) { %><p>Antes de confirmar, veja se o nome que aparece no banco é <strong><%= cfg.pix_titular %></strong>.</p><% } %></div><% } %>
+<h2>Seja dizimista</h2><p>Para se cadastrar ou tirar dúvidas, procure a secretaria.</p><p><a class="botao" href="<%= zap('Olá! Quero saber sobre o dízimo.') %>" rel="noopener">Falar sobre o dízimo</a></p></div>
+<%- include('partials/rodape') %>

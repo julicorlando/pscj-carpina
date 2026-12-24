@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= titulo ? `${titulo} | ${cfg.nome}, Carpina` : `${cfg.nome}, ${cfg.cidade}` %></title>
+<% if (descricao) { %><meta name="description" content="<%= descricao %>"><% } %>
+<% if (semIndice || demo) { %><meta name="robots" content="noindex"><% } else { %><link rel="canonical" href="<%= base + caminho %>"><% } %>
+<meta property="og:title" content="<%= titulo || cfg.nome %>">
+<meta property="og:description" content="<%= descricao %>">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="<%= cfg.nome %>">
+<% if (imagem) { %><meta property="og:image" content="<%= base %>/uploads/<%= imagem %>"><% } %>
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="preload" href="/fontes/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<% if (demo) { %><p class="aviso">Versão de demonstração. Este ainda não é o site oficial, e pedidos enviados aqui não chegam à secretaria.</p><% } %>
+<% if (cfg.aviso) { %><p class="aviso"><%= cfg.aviso %></p><% } %>
+<header class="topo">
+  <div class="largura topo-linha">
+    <a class="marca" href="/">
+      <% if (cfg.brasao) { %><img src="/uploads/<%= cfg.brasao %>" alt="" width="48" height="48"><% } else { %>
+      <svg viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M20 45C9 36 3 29 3 21c0-6 4-10 9-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 9 4 9 10 0 8-6 15-17 24z" fill="#b3261e" stroke="#e2c07a" stroke-width="2"/><path d="M20 0v12M15 5h10" stroke="#e2c07a" stroke-width="2.5"/><path d="M4 24c6-4 10 4 16 1s10-5 16 0M4 28c6 3 10-6 16-3s10 6 16 2" fill="none" stroke="#e2c07a" stroke-width="1.6"/></svg><% } %>
+      <span><strong><%= cfg.nome.replace(/^Paróquia d[oe] /, '') %></strong><small><%= /^Paróquia/.test(cfg.nome) ? 'Paróquia, ' : '' %>Carpina</small></span>
+    </a>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Principal"><ul>
+      <% for (const [u, t] of [['missas','Missas'],['agenda','Agenda'],['noticias','Notícias'],['comunidades','Comunidades'],['paroquia','A paróquia'],['sacramentos','Sacramentos'],['pedidos','Pedidos e contato']]) { %>
+      <li><a href="/<%= u %>"<% if (pagina === u) { %> aria-current="page"<% } %>><%= t %></a></li><% } %>
+    </ul></nav>
+  </div>
+</header>
+<main id="conteudo">

@@ -1,0 +1,7 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'Comunidades', sub: 'A Matriz e as comunidades, com endereço e horários de missa.' }) %>
+<div class="largura bloco"><ul class="comunidades"><% for (const c of lista) { const dias = Map.groupBy(c.missas, (m) => cal.nomeDoDia(m.dia, m.semana_mes)); %>
+<li id="c<%= c.id %>"<% if (c.matriz) { %> class="matriz"<% } %>><% if (c.foto) { %><img src="/uploads/<%= c.foto %>" alt="" loading="lazy"><% } %>
+<h2><%= c.nome %></h2><p><%= [c.endereco, c.bairro].filter(Boolean).join(', ') %></p><% if (c.descricao) { %><%- formatar(c.descricao) %><% } %>
+<% if (dias.size) { %><dl class="tabela"><% for (const [d, ms] of dias) { %><div><dt><%= d %></dt><dd><%= ms.map((m) => cal.hora(m.hora)).join(', ').replace(/, ([^,]*)$/, ' e $1') %></dd></div><% } %></dl><% } else if (!c.descricao) { %><p>Consulte a secretaria sobre as missas.</p><% } %>
+<% if (c.endereco) { %><a href="<%= mapa(c) %>" rel="noopener" aria-label="Ver <%= c.nome %> no mapa">Ver no mapa</a><% } %></li><% } %></ul></div>
+<%- include('partials/rodape') %>

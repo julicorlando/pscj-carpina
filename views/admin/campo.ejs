@@ -1,0 +1,9 @@
+<% const v = valores[c.nome] ?? '', id = `c-${c.nome}`, er = erros[c.nome];
+const at = `id="${id}" name="${c.nome}"${c.obrigatorio ? ' required' : ''}${er ? ' aria-invalid="true"' : ''}${er || c.ajuda ? ` aria-describedby="${id}-d"` : ''}`; %>
+<% if (c.tipo === 'checkbox') { %><label class="marcar"><input type="checkbox" value="1" <%- at %><%= Number(v) ? ' checked' : '' %>><span><strong><%= c.rotulo %></strong></span></label>
+<% } else { %><label for="<%= id %>"><%= c.rotulo %></label>
+<% if (c.tipo === 'textarea') { %><textarea <%- at %> rows="<%= c.linhas || 4 %>" maxlength="<%= c.max || 5000 %>"><%= v %></textarea>
+<% } else if (c.tipo === 'select' || c.tipo === 'comunidade') { const op = c.opcoes || comunidades.map((k) => ({ valor: k.id, rotulo: k.nome })); %><select <%- at %>><option value=""><%= c.vazio || 'Escolha' %></option><% for (const o of op) { %><option value="<%= o.valor %>"<%= v !== '' && String(o.valor) === String(v) ? ' selected' : '' %>><%= o.rotulo %></option><% } %></select>
+<% } else if (c.tipo === 'imagem') { %><% if (v) { %><img class="previa" src="/uploads/<%= v %>" alt="Imagem atual"><label class="marcar"><input type="checkbox" name="<%= c.nome %>_remover" value="1"><span>Remover esta imagem</span></label><% } %><input type="file" accept="image/jpeg,image/png,image/webp" <%- at %>>
+<% } else { %><input type="<%= c.tipo || 'text' %>" value="<%= v %>" <%- at %><%- c.tipo ? '' : ` maxlength="${c.max || 300}"` %>><% } %><% } %>
+<% if (er || c.ajuda) { %><div id="<%= id %>-d"><% if (er) { %><p class="erro"><%= er %></p><% } %><% if (c.ajuda) { %><p class="dica"><%= c.ajuda %></p><% } %></div><% } %>

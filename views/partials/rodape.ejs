@@ -1,0 +1,31 @@
+</main>
+<footer class="rodape">
+  <div class="largura rodape-grade">
+    <div>
+      <p class="rodape-nome"><%= cfg.nome %></p>
+      <p><%= cfg.endereco %><% if (cfg.cep) { %><br>CEP <%= cfg.cep %><% } %></p>
+      <p>Diocese de Nazaré</p>
+    </div>
+    <div>
+      <h2>Fale com a secretaria</h2>
+      <ul>
+        <% if (cfg.whatsapp) { %><li><a href="<%= zap() %>" rel="noopener">WhatsApp <%= telefone(cfg.whatsapp) %></a></li><% } %>
+        <% if (cfg.telefone) { %><li><a href="tel:+55<%= cfg.telefone.replace(/\D/g,'') %>"><%= telefone(cfg.telefone) %></a></li><% } %>
+        <% if (cfg.email) { %><li><a href="mailto:<%= cfg.email %>"><%= cfg.email %></a></li><% } %>
+        <li><a href="<%= mapa({ nome: cfg.nome, endereco: cfg.endereco }) %>" rel="noopener">Ver a Matriz no mapa</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Acompanhe</h2>
+      <ul>
+        <% for (const [k, t] of [['instagram','Instagram'],['youtube','YouTube'],['facebook','Facebook']]) if (cfg[k]) { %><li><a href="<%= cfg[k] %>" rel="noopener"><%= t %></a></li><% } %>
+      </ul>
+    </div>
+    <div>
+      <h2>No site</h2>
+      <ul><li><a href="/dizimo">Dízimo e ofertas</a></li><li><a href="/privacidade">Privacidade</a></li><li><a href="/admin">Acesso da equipe</a></li></ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

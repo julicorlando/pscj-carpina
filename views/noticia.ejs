@@ -1,0 +1,4 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: n.titulo, sub: cal.dataExtensa(n.data, { ano: true }) }) %>
+<article class="largura bloco estreito texto"><% if (n.imagem) { %><img src="/uploads/<%= n.imagem %>" alt=""><% } %><%- formatar(n.corpo) %>
+<p class="depois"><a href="https://wa.me/?text=<%= encodeURIComponent(`${n.titulo}\n${base}${caminho}`) %>" rel="noopener">Compartilhar no WhatsApp</a><a href="/noticias">Ver outras notícias</a></p></article>
+<%- include('partials/rodape') %>

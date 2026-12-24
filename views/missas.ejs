@@ -1,0 +1,15 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'Horários de missa', sub: 'Na Matriz e nas comunidades.' }) %>
+<div class="largura bloco">
+  <form class="filtro" method="get" action="/missas"><label for="local">Mostrar missas de</label>
+    <select id="local" name="local" data-envia><option value="">Todas as comunidades</option><% for (const c of comunidades) { %><option value="<%= c.id %>"<%= local?.id === c.id ? ' selected' : '' %>><%= c.nome %></option><% } %></select>
+    <button class="botao">Mostrar</button></form>
+  <% if (especiais.length) { %><section class="especiais"><h2>Programação especial</h2><p>Nestas datas os horários mudam.</p>
+    <% for (const d of especiais) { %><div class="grade-dia"><h3><%= cal.dataExtensa(d.data, { semana: true }) %><small><%= d.especial.titulo %></small></h3>
+      <ul><% for (const m of d.missas) { %><li<% if (m.matriz) { %> class="matriz"<% } %>><b><%= cal.hora(m.hora) %></b><span><%= m.local %><% if (m.nota) { %><small><%= m.nota %></small><% } %></span></li><% } %></ul></div><% } %></section><% } %>
+  <section><h2>Durante o ano</h2>
+    <% const dias = grade.filter((g) => g.missas.length); for (const g of dias) { %><div class="grade-dia"><h3><%= g.nome %></h3>
+      <ul><% for (const m of g.missas) { %><li<% if (m.matriz) { %> class="matriz"<% } %>><b><%= cal.hora(m.hora) %></b><span><%= m.local %><% if (m.semana_mes) { %><small><%= cal.nomeDoDia(cal.DIAS.indexOf(g.nome), m.semana_mes) %></small><% } %><% if (m.nota) { %><small><%= m.nota %></small><% } %></span></li><% } %></ul></div><% } %>
+    <% if (!dias.length) { %><p>Esta comunidade não tem missa com horário cadastrado. Fale com a secretaria para saber a próxima data.</p><% } %></section>
+  <section id="confissoes"><h2>Confissões na Matriz</h2><dl class="tabela"><% for (const a of confissoes) { %><div><dt><%= a.rotulo %></dt><dd><%= a.horario %><% if (a.nota) { %><small><%= a.nota %></small><% } %></dd></div><% } %></dl></section>
+  <% if (atividades.length) { %><section><h2>Adoração e encontros</h2><dl class="tabela estreita"><% for (const a of atividades) { %><div><dt><%= a.titulo %><small><%= [cal.nomeDoDia(a.dia, a.semana_mes), a.local].filter(Boolean).join(', ') %></small></dt><dd><%= a.fim ? `das ${cal.hora(a.inicio)} às ${cal.hora(a.fim)}` : cal.hora(a.inicio) %></dd></div><% } %></dl></section><% } %>
+</div><%- include('partials/rodape') %>

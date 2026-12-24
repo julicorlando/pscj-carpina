@@ -1,0 +1,4 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'Notícias' }) %>
+<div class="largura bloco estreito"><% if (noticias.length) { %><%- include('partials/noticias-lista', { itens: noticias, nivel: 2 }) %><% } else { %><p>Não há notícias nesta página. <a href="/noticias">Voltar para as mais recentes</a>.</p><% } %>
+<% if (pag > 1 || mais) { %><nav class="paginas" aria-label="Páginas"><% if (pag > 1) { %><a href="/noticias?pagina=<%= pag - 1 %>">Mais recentes</a><% } %><% if (mais) { %><a href="/noticias?pagina=<%= pag + 1 %>">Mais antigas</a><% } %></nav><% } %></div>
+<%- include('partials/rodape') %>

@@ -1,0 +1,24 @@
+.painel { font-size: 1.125rem; }
+.solto { width: min(100% - 2rem, 25rem); margin: 12vh auto; } .solto .botao { width: 100%; }
+.moldura { display: grid; grid-template-columns: 16rem minmax(0, 1fr); min-height: 100vh; }
+.moldura main { padding: 2.25rem clamp(1rem, 4vw, 3.5rem) 4rem; } .moldura main > * { max-width: 62rem; }
+.lado { background: var(--noite); color: #fff; } .lado-topo { padding: 1.5rem 0; position: sticky; top: 0; max-height: 100vh; overflow: auto; }
+.lado-nome { display: block; font: 1.3rem var(--titulo); text-decoration: none; padding: 0 1.4rem 1rem; }
+.lado li > a, .lado .simples { display: block; width: 100%; text-align: left; padding: .5rem 1.4rem; text-decoration: none; color: #dfe4f6; }
+.lado li > a:hover, .lado .simples:hover { background: var(--noite-2); } .lado a[aria-current] { background: #fff; color: var(--noite); font-weight: 700; }
+.separa { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid #35507f; }
+.conta { background: #e2c07a; color: var(--noite); font-weight: 700; padding: 0 .5rem; margin-left: .3rem; }
+.simples { font: inherit; background: none; border: 0; padding: .4rem 0; text-decoration: underline; cursor: pointer; color: inherit; }
+.painel h1 { font-size: 2.1rem; margin-bottom: 1rem; } .painel main h2 { font-size: 1.45rem; margin: 2.4rem 0 .8rem; }
+.titulo-acao { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; margin-bottom: 1rem; } .titulo-acao h1 { margin: 0; }
+.ajuda, .dica { color: var(--suave); } .ajuda { margin-bottom: 1.5rem; } .dica { font-size: 1.05rem; margin-top: .3rem; } .volta { margin-bottom: 1rem; } .solto .volta { margin-top: 1.5rem; }
+.ok { background: #dff1e6; border-left: 8px solid #2f7f52; padding: .8rem 1rem; margin-bottom: 1.5rem; }
+.alerta { background: #fdf1cd; border-left: 8px solid #c8962e; padding: .8rem 1rem; margin-top: .8rem; } .resumo { font: 1.4rem var(--titulo); margin-bottom: 1rem; }
+.atalhos { display: flex; flex-wrap: wrap; gap: .8rem; }
+.linhas li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: .6rem 0; border-top: 1px solid var(--linha); } .linhas span:last-child { color: var(--suave); }
+.rola { overflow-x: auto; position: relative; } table { border-collapse: collapse; width: 100%; background: #fff; } th, td { text-align: left; padding: .65rem .9rem; border-bottom: 1px solid var(--linha); vertical-align: top; } th { border-bottom: 2px solid var(--noite); }
+.moldura .formulario { max-width: 40rem; } .formulario h2:first-of-type { margin-top: 1rem !important; } .previa { max-width: 14rem; max-height: 10rem; margin-bottom: .6rem; }
+.perigo { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--linha); color: #a8231d; }
+.abas { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-bottom: 1.5rem; } .abas a { text-decoration: none; padding: .4rem 0; border-bottom: 3px solid transparent; } .abas a[aria-current] { border-color: var(--noite); font-weight: 700; }
+.pedido { background: #fff; padding: 1.3rem 1.5rem; margin-bottom: 1rem; } .pedido h2 { margin: 0 !important; } .pedido > * + * { margin-top: .6rem; } .mensagem { white-space: pre-wrap; font-size: 1.2rem; } .acoes { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+@media (max-width: 62rem) { .moldura { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .lado-topo { position: static; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: .8rem 1rem; } .lado-nome { padding: 0; } .js .lado nav { display: none; width: 100%; } .js .abre-menu[aria-expanded=true] + nav { display: block; } .lado li > a, .lado .simples { padding-inline: 0; } .lado a[aria-current] { padding-inline: .8rem; } }

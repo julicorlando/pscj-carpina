@@ -1,0 +1,8 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'Privacidade', sub: 'Como tratamos o que você envia pelo site.' }) %>
+<div class="largura bloco estreito texto">
+<h2>O que guardamos</h2><p>Somente o que você escreve no formulário de pedidos: nome, contato, mensagem e, nas intenções, a data e a comunidade. Um pedido de oração pode revelar sua fé ou sua saúde. A lei trata isso como dado sensível (Lei 13.709/2018, LGPD), e por isso pedimos sua autorização antes do envio.</p>
+<h2>Para que usamos</h2><p>Para rezar pela sua intenção, marcar a missa ou responder a você. Não vendemos, não publicamos e não usamos seus dados para propaganda.</p>
+<h2>Quem vê</h2><p>A secretaria, os padres e quem administra o site, com acesso por senha. O site fica hospedado em um servidor contratado para isso.</p>
+<h2>Por quanto tempo</h2><p>O pedido é apagado <%= cfg.retencao_dias %> dias depois de concluído.</p>
+<h2>Seus direitos</h2><p>Você pode pedir para ver, corrigir ou apagar seus dados, ou retirar a autorização, quando quiser. Escreva para <a href="mailto:<%= cfg.email %>"><%= cfg.email %></a>.</p>
+<h2>Cookies</h2><p>As páginas públicas não usam cookies nem ferramentas de rastreamento.</p></div><%- include('partials/rodape') %>

@@ -1,0 +1,11 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'A paróquia', sub: 'Vinte anos de caminhada no Bairro Novo.' }) %>
+<div class="largura bloco estreito">
+<section><h2>Nossa história</h2><ol class="linha"><% for (const [a, t] of [
+ ['Antes', 'A capela do Sagrado Coração de Jesus fazia parte da Paróquia de São José. Com o crescimento do bairro, passou a quase-paróquia, sob os cuidados do padre Jair Honório de Lira.'],
+ ['2007', 'Em 2 de fevereiro, a capela é elevada a paróquia e se torna a matriz das comunidades do Bairro Novo e arredores.'],
+ ['2025', 'O padre Ayrton Barbosa assume como pároco, depois de seis anos do padre Diego Roberto.'],
+ ['2027', 'De 28 de janeiro a 2 de fevereiro, a paróquia celebra 20 anos de criação canônica.'],
+]) { %><li><b><%= a %></b><p><%= t %></p></li><% } %></ol>
+<p class="fonte">Fontes: <a href="https://paroquiasagradocoracaocarpina.blogspot.com/2017/08/e-festa-no-sagrado-coracao-de-jesus-em.html" rel="noopener">antigo blog da paróquia</a>, <a href="https://giro.matanorte.com/regioes/zona-da-mata/carpina/apos-seis-anos-padre-diego-roberto-deixa-paroquia-do-sagrado-coracao-de-jesus-em-carpina/" rel="noopener">Giro Mata Norte</a> e <a href="<%= cfg.instagram %>" rel="noopener">Instagram da paróquia</a>.</p></section>
+<% if (clero.length) { %><section><h2>Quem serve a paróquia</h2><ul class="clero"><% for (const c of clero) { %><li><% if (c.foto) { %><img src="/uploads/<%= c.foto %>" alt="" loading="lazy" width="96" height="112"><% } %><div><h3><%= c.nome %></h3><p><%= c.funcao %></p></div></li><% } %></ul></section><% } %>
+</div><%- include('partials/rodape') %>

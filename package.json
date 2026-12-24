@@ -1,0 +1,28 @@
+{
+  "name": "pscj-carpina",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site e painel administrativo da Paróquia do Sagrado Coração de Jesus, Carpina (PE)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "nova-senha": "node src/nova-senha.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/cabin": "^5.3.1",
+    "@fontsource/federo": "^5.3.1",
+    "better-sqlite3": "^13.2.0",
+    "compression": "^1.8.2",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  }
+}

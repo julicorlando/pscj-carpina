@@ -1,0 +1,5 @@
+<ul class="agenda"><% for (const e of itens) { const [a, m, d] = e.data.split('-').map(Number); %>
+<li><time datetime="<%= e.data %>"><b><%= d %></b><%= cal.MESES[m - 1].slice(0, 3) %><% if (String(a) !== ano) { %><small><%= a %></small><% } %></time>
+<div><h<%= nivel %>><%= e.titulo %></h<%= nivel %>>
+<p><%= [e.data_fim ? `até ${cal.dataExtensa(e.data_fim)}` : cal.DIAS[cal.diaDaSemana(e.data)], e.hora ? `às ${cal.hora(e.hora)}` : '', e.local].filter(Boolean).join(', ') %></p>
+<% if (!locals.curto && e.descricao) { %><%- formatar(e.descricao) %><% } %></div></li><% } %></ul>

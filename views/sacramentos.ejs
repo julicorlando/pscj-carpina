@@ -1,0 +1,4 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'Sacramentos', sub: 'O que são e como pedir na paróquia.' }) %>
+<div class="largura bloco"><div class="sacramentos"><% for (const s of lista) { %><section><h2><%= s.nome %></h2><div><%- formatar(s.descricao) %><%- formatar(s.orientacao) %></div></section><% } %></div>
+<% if (cfg.whatsapp) { %><p><a class="botao" href="<%= zap('Olá! Gostaria de informações sobre sacramentos.') %>" rel="noopener">Perguntar no WhatsApp</a></p><% } %></div>
+<%- include('partials/rodape') %>

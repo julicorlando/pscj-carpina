@@ -1,0 +1,15 @@
+services:
+  site:
+    build: .
+    restart: unless-stopped
+    expose: ["3000"]
+    environment:
+      SITE_URL: ${SITE_URL}
+      DEMONSTRACAO: ${DEMONSTRACAO:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    volumes: ["dados:/dados"]
+volumes:
+  dados:

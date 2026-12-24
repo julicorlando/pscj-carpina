@@ -1,0 +1,19 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'Pedidos e contato', sub: demo ? 'Formulário em teste. Não envie pedidos reais por aqui.' : 'Só a secretaria e os padres leem o que você escreve aqui.' }) %>
+<% const err = (c) => erros[c] ? ` aria-invalid="true" aria-describedby="e-${c}"` : ''; const msg = (c) => erros[c] ? `<p class="erro" id="e-${c}">${erros[c]}</p>` : ''; %>
+<div class="largura bloco pedido-grade">
+<form method="post" action="/pedidos" class="formulario" data-tipo novalidate>
+  <% if (Object.keys(erros).length) { %><p class="erro geral" role="alert"><%= erros.geral || 'Confira os campos marcados abaixo.' %></p><% } %>
+  <fieldset class="tipos"><legend>O que você quer enviar?</legend><% for (const [k, t] of Object.entries(tipos)) { %><label><input type="radio" name="tipo" value="<%= k %>"<%= dados.tipo === k ? ' checked' : '' %>><span><%= t %></span></label><% } %></fieldset>
+  <label for="nome">Nome <span data-so="oracao">(se quiser)</span></label><input id="nome" name="nome" maxlength="120" autocomplete="name" value="<%= dados.nome || '' %>"<%- err('nome') %>><%- msg('nome') %>
+  <label for="contato">WhatsApp ou e-mail <span data-so="oracao">(se quiser uma resposta)</span></label><input id="contato" name="contato" maxlength="160" value="<%= dados.contato || '' %>"<%- err('contato') %>><%- msg('contato') %>
+  <div data-so="intencao" class="dupla"><div><label for="data_desejada">Data da missa</label><input type="date" id="data_desejada" name="data_desejada" min="<%= hoje %>" value="<%= dados.data_desejada || '' %>"<%- err('data_desejada') %>><%- msg('data_desejada') %></div>
+  <div><label for="comunidade">Onde</label><select id="comunidade" name="comunidade"><option value="">Qualquer comunidade</option><% for (const c of comunidades) { %><option<%= dados.comunidade === c.nome ? ' selected' : '' %>><%= c.nome %></option><% } %></select></div></div>
+  <label for="mensagem">Seu pedido ou mensagem</label><textarea id="mensagem" name="mensagem" rows="6" maxlength="2000"<%- err('mensagem') %>><%= dados.mensagem || '' %></textarea><%- msg('mensagem') %>
+  <p class="so-robo" aria-hidden="true"><label>Não preencha <input name="site" tabindex="-1" autocomplete="off"></label></p>
+  <label class="marcar"><input type="checkbox" name="consentimento" value="1"<%= dados.consentimento ? ' checked' : '' %><%- err('consentimento') %>><span>Autorizo a paróquia a usar estes dados só para atender o meu pedido, como explica a <a href="/privacidade">página de privacidade</a>.</span></label><%- msg('consentimento') %>
+  <button class="botao">Enviar</button>
+  <p data-so="intencao">A intenção só está marcada depois que a secretaria confirmar com você.</p>
+</form>
+<aside><h2>Prefere falar com alguém?</h2><% if (cfg.whatsapp) { %><p><a href="<%= zap() %>" rel="noopener">WhatsApp <%= telefone(cfg.whatsapp) %></a></p><% } %><% if (cfg.email) { %><p><a href="mailto:<%= cfg.email %>"><%= cfg.email %></a></p><% } %><p><%= cfg.endereco %></p>
+<dl class="tabela"><% for (const a of secretaria) { %><div><dt><%= a.rotulo %></dt><dd><%= a.horario %></dd></div><% } %></dl></aside>
+</div><%- include('partials/rodape') %>

@@ -1,0 +1,3 @@
+<%- include('topo') %><h1>Trocar senha</h1><form method="post" enctype="multipart/form-data" class="formulario"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label for="atual">Senha atual</label><input id="atual" type="password" name="atual" autocomplete="current-password" required><% if (erros.atual) { %><p class="erro"><%= erros.atual %></p><% } %>
+<label for="nova">Nova senha</label><input id="nova" type="password" name="nova" minlength="10" autocomplete="new-password" required><% if (erros.nova) { %><p class="erro"><%= erros.nova %></p><% } %><p class="dica">Pelo menos 10 caracteres.</p><button class="botao">Trocar senha</button></form><%- include('fim') %>

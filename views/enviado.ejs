@@ -1,0 +1,2 @@
+<%- include('partials/topo') %><%- include('partials/cabeca', { h: 'Pedido enviado', sub: demo ? 'Este foi um envio de teste e não chega à secretaria.' : 'A secretaria já recebeu.' }) %>
+<div class="largura bloco estreito texto"><% if (!demo) { %><p>Se você pediu uma resposta, ela virá pelo contato que informou, no horário de atendimento da secretaria.</p><% } %><p><a href="/missas">Ver os horários de missa</a></p></div><%- include('partials/rodape') %>

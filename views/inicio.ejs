@@ -1,0 +1,54 @@
+<%- include('partials/topo') %>
+<% const nomeDia = (d, i) => i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : cal.DIAS[d.dow];
+const inicial = proxima ? Math.max(0, semana.findIndex((d) => d.data === proxima.data)) : 0; %>
+<section class="altar"><div class="largura santinho" data-dia="<%= inicial %>">
+  <%- include('partials/canto') %>
+  <div class="devocao">
+    <svg class="raios" viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true"><% for (let i = 0; i < 7; i++) { %><path class="raio" d="M350 0L<%= i * 100 + 6 %> 100H<%= i * 100 + 94 %>z"/><% } %></svg>
+    <%- include('partials/coracao') %>
+    <% if (proxima) { %>
+    <h1>A próxima missa é <%= proxima.quando %>, às&nbsp;<%= cal.hora(proxima.hora) %></h1>
+    <p class="onde"><%= [proxima.local, ...proxima.outras.map((o) => o.local)].map((n, _, l) => (l.length > 1 ? n.replace(/^Comunidade /, '') : n)).join(', ').replace(/, ([^,]*)$/, ' e $1') %></p>
+    <p><%= proxima.especial ? proxima.especial.titulo : tempo.nome %></p>
+    <% } else { %><h1>Bem-vindo à <%= cfg.nome %></h1><% } %>
+  </div>
+  <div class="semana" aria-label="Escolha o dia"><% semana.forEach((d, i) => { %><a class="aba" href="#dia-<%= i %>" id="aba-<%= i %>"><span><%= cal.DIAS_CURTOS[d.dow] %></span><b><%= Number(d.data.slice(8)) %></b><% if (d.especial) { %><i aria-hidden="true"></i><% } %><span class="so-leitor"><%= cal.dataExtensa(d.data, { semana: true }) %><%= d.especial ? `, ${d.especial.titulo}` : '' %></span></a><% }) %></div>
+  <div class="dias"><% semana.forEach((d, i) => { const porHora = Map.groupBy(d.missas, (m) => m.hora); %>
+    <div class="dia" id="dia-<%= i %>">
+      <div class="dia-nome"><h2><%= nomeDia(d, i) %></h2><p><%= i < 2 ? cal.dataExtensa(d.data, { semana: true }) : cal.dataExtensa(d.data) %></p><% if (d.especial) { %><p class="forte"><%= d.especial.titulo %></p><% } %></div>
+      <div><% if (porHora.size) { %><dl class="horas"><% for (const [h, ms] of porHora) { %><div><dt><%= cal.hora(h) %></dt><dd><% for (const m of ms) { %><span<% if (m.matriz) { %> class="forte"<% } %>><%= m.local %><% if (m.nota) { %><small><%= m.nota %></small><% } %></span><% } %></dd></div><% } %></dl>
+      <% } else { %><p>Não há missa neste dia.</p><% } %>
+      <% if (d.atividades.length) { %><ul class="tambem"><% for (const a of d.atividades) { %><li><%= a.titulo %>, <%= a.fim ? `das ${cal.hora(a.inicio)} às ${cal.hora(a.fim)}` : `às ${cal.hora(a.inicio)}` %><%= a.local ? `, ${a.local}` : '' %></li><% } %></ul><% } %></div>
+    </div><% }) %></div>
+</div></section>
+
+<% if (destaque) { %><section class="jubileu"><div class="largura jubileu-linha">
+  <% if (/20 anos/.test(destaque.titulo)) { %><p class="vinte" aria-hidden="true">20<span>anos</span></p><% } %>
+  <div><h2><%= destaque.titulo %></h2>
+    <p class="datas"><%= destaque.data_fim ? `De ${cal.dataExtensa(destaque.data)} a ${cal.dataExtensa(destaque.data_fim, { ano: true })}` : cal.dataExtensa(destaque.data, { semana: true, ano: true }) %></p>
+    <%- formatar(destaque.descricao) %>
+    <p class="forte"><%= destaque.faltam > 1 ? `Faltam ${destaque.faltam} dias` : destaque.faltam === 1 ? 'Começa amanhã' : 'Está acontecendo agora' %></p></div>
+</div></section><% } %>
+
+<div class="largura bloco trio">
+  <section><h2>Secretaria</h2><p class="estado"><%= aberta ? 'Aberta agora' : 'Fechada agora' %></p>
+    <dl class="tabela"><% for (const a of secretaria) { %><div><dt><%= a.rotulo %></dt><dd><%= a.horario %></dd></div><% } %></dl>
+    <% if (cfg.whatsapp) { %><a class="botao" href="<%= zap('Olá! Vim pelo site da paróquia.') %>" rel="noopener">Chamar no WhatsApp</a><% } %></section>
+  <section><h2>Confissões</h2><p class="estado">Na Igreja Matriz</p>
+    <dl class="tabela"><% for (const a of confissoes) { %><div><dt><%= a.rotulo %></dt><dd><%= a.horario %></dd></div><% } %></dl></section>
+  <% if (batismo) { %><section><h2>Batismo</h2><p><%= batismo.descricao %></p><p>Veja os documentos e como fazer a inscrição.</p><a class="botao contorno" href="/sacramentos">Ver o que levar</a></section><% } %>
+</div>
+
+<section class="faixa"><div class="largura bloco"><h2>Missas nas comunidades</h2>
+  <ul class="lugares"><% for (const c of comunidades) if (!c.matriz) { %><li><a href="/comunidades#c<%= c.id %>"><%= c.nome.replace(/^Comunidade /, '') %></a><span><%= c.missas.length ? c.missas.map((m) => `${cal.nomeDoDia(m.dia, m.semana_mes)}, às ${cal.hora(m.hora)}`).join('; ') : c.descricao || 'Consulte a secretaria' %></span></li><% } %></ul></div></section>
+
+<div class="largura bloco duplo">
+  <section><h2>Notícias</h2><% if (noticias.length) { %><%- include('partials/noticias-lista', { itens: noticias, nivel: 3 }) %><p><a href="/noticias">Ver todas as notícias</a></p><% } else { %><p>Acompanhe as novidades pelo <a href="<%= cfg.instagram %>">Instagram</a>.</p><% } %></section>
+  <section><h2>Agenda</h2><% if (eventos.length) { %><%- include('partials/agenda-lista', { itens: eventos, nivel: 3, curto: true }) %><p><a href="/agenda">Ver a agenda completa</a></p><% } else { %><p>Nenhum evento marcado no momento.</p><% } %></section>
+</div>
+
+<section class="oracao"><div class="largura"><h2>Coloque sua intenção no Coração de Jesus</h2><p>Envie um pedido de oração ou marque uma intenção de missa.</p>
+  <div class="botoes"><a class="botao claro" href="/pedidos?tipo=oracao">Enviar pedido de oração</a><a class="botao vazado" href="/pedidos?tipo=intencao">Pedir intenção de missa</a></div></div></section>
+<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'CatholicChurch', name: `${cfg.nome}, Carpina`, url: base, email: cfg.email, telephone: cfg.whatsapp ? `+${cfg.whatsapp}` : undefined,
+  address: { '@type': 'PostalAddress', streetAddress: cfg.endereco, addressLocality: 'Carpina', addressRegion: 'PE', postalCode: cfg.cep, addressCountry: 'BR' }, sameAs: [cfg.instagram, cfg.facebook, cfg.youtube].filter(Boolean) }).replace(/</g, '\\u003c') %></script>
+<%- include('partials/rodape') %>

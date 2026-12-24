@@ -1,0 +1,5 @@
+<%- include('topo') %><h1>Painel da paróquia</h1>
+<form method="post" action="/admin/entrar" class="formulario"><% if (erro) { %><p class="erro geral" role="alert"><%= erro %></p><% } %>
+<label for="email">E-mail</label><input id="email" type="email" name="email" value="<%= email %>" autocomplete="username" required>
+<label for="senha">Senha</label><input id="senha" type="password" name="senha" autocomplete="current-password" required>
+<button class="botao">Entrar</button></form><p class="volta"><a href="/">Voltar ao site</a></p><%- include('fim') %>
